@@ -71,6 +71,18 @@ html {
   font-size: 16px;
 }
 
+/* Offset anchored sections so they clear the fixed navbar */
+section[id],
+header[id] {
+  scroll-margin-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up { animation: none; opacity: 1; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg);
@@ -560,6 +572,88 @@ h3 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
   flex-shrink: 0;
 }
 
+/* --- Service cards (pricelist) — glow on hover ------------ */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+}
+
+.service-card {
+  position: relative;
+  background: var(--soft-white);
+  border: 1px solid rgba(200,180,160,0.35);
+  border-radius: var(--radius-lg);
+  padding: calc(var(--space-md) * 0.9) var(--space-md) var(--space-md);
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.service-card::before {
+  /* Soft dusty-rose glow that fades in on hover */
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(120% 120% at 50% 0%, rgba(220,180,180,0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rose);
+  box-shadow:
+    0 10px 28px rgba(160,120,120,0.22),
+    0 0 22px rgba(220,180,180,0.45);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card__head h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.service-card__price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--rose-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--ease);
+}
+
+.service-card__price--quote {
+  font-size: 1rem;
+  align-self: center;
+}
+
+.service-card p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
 /* --- About two-col ---------------------------------------- */
 .two-col {
   display: grid;
@@ -733,6 +827,34 @@ h3 { font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
 .portfolio-item__body p {
   font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* Instagram CTA within portfolio */
+.insta-cta {
+  text-align: center;
+  max-width: 620px;
+  margin: var(--space-xl) auto 0;
+  padding: var(--space-lg) var(--space-md);
+  background: rgba(220,180,180,0.08);
+  border: 1px solid rgba(220,180,180,0.3);
+  border-radius: var(--radius-lg);
+}
+
+.insta-cta .script {
+  display: block;
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.insta-cta h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.insta-cta p {
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+  line-height: 1.7;
 }
 
 /* --- Contact page ----------------------------------------- */
